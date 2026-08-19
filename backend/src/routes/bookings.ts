@@ -28,6 +28,22 @@ const VALID_TRANSITIONS: Record<string, string[]> = {
   ASSIGNED: ['COMPLETED'],
 };
 
+function getBookingMutationResponse(bookingId: string) {
+  return db.prepare(`
+    SELECT
+      id,
+      customer_name AS customerName,
+      customer_email AS customerEmail,
+      postcode,
+      total,
+      status,
+      crew_id AS crewId,
+      created_at AS createdAt
+    FROM bookings
+    WHERE id = ?
+  `).get(bookingId);
+}
+
 // POST /api/bookings
 bookingsRouter.post('/', (req, res, next) => {
   try {
@@ -56,7 +72,7 @@ bookingsRouter.post('/', (req, res, next) => {
       }
       db.exec('COMMIT');
 
-      const booking = db.prepare('SELECT * FROM bookings WHERE id = ?').get(bookingId);
+      const booking = getBookingMutationResponse(bookingId);
       res.status(201).json(booking);
     } catch (err) {
       db.exec('ROLLBACK');
@@ -116,7 +132,7 @@ bookingsRouter.patch('/:id/crew', (req, res, next) => {
     db.prepare('UPDATE bookings SET crew_id = ?, status = ? WHERE id = ?')
       .run(crewId, 'ASSIGNED', bookingId);
 
-    res.json(db.prepare('SELECT * FROM bookings WHERE id = ?').get(bookingId));
+    res.json(getBookingMutationResponse(bookingId));
   } catch (err) {
     next(err);
   }
@@ -137,7 +153,7 @@ bookingsRouter.patch('/:id/status', (req, res, next) => {
     }
 
     db.prepare('UPDATE bookings SET status = ? WHERE id = ?').run(status, bookingId);
-    res.json(db.prepare('SELECT * FROM bookings WHERE id = ?').get(bookingId));
+    res.json(getBookingMutationResponse(bookingId));
   } catch (err) {
     next(err);
   }

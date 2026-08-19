@@ -57,7 +57,7 @@ describe('POST /api/bookings', () => {
 
   it('new booking has null crew_id', async () => {
     const res = await createTestBooking();
-    expect(res.body.crew_id).toBeNull();
+    expect(res.body.crewId).toBeNull();
   });
 
   it('stores the correct total (no surcharge for M1)', async () => {
@@ -214,7 +214,7 @@ describe('PATCH /api/bookings/:id/crew', () => {
       .send({ crewId });
     expect(res.status).toBe(200);
     expect(res.body.status).toBe('ASSIGNED');
-    expect(res.body.crew_id).toBe(crewId);
+    expect(res.body.crewId).toBe(crewId);
   });
 
   it('can reassign to a different crew when ASSIGNED', async () => {
@@ -224,7 +224,7 @@ describe('PATCH /api/bookings/:id/crew', () => {
       .patch(`/api/bookings/${booking.body.id}/crew`)
       .send({ crewId: crewId2 });
     expect(res.status).toBe(200);
-    expect(res.body.crew_id).toBe(crewId2);
+    expect(res.body.crewId).toBe(crewId2);
   });
 
   it('returns 404 for unknown booking id', async () => {
