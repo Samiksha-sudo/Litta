@@ -9,8 +9,8 @@ Booking & dispatch web app built with **TypeScript**, **Express**, **React**, **
 **Requirements:** Docker + Docker Compose
 
 ```bash
-git clone <repo-url>
-cd litta-take-home
+git clone https://github.com/Samiksha-sudo/Litta.git
+cd Litta
 docker compose up --build
 ```
 
