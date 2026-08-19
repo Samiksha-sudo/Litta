@@ -118,4 +118,4 @@ The schema translates almost directly (TEXT UUIDs, REAL fees both work in Postgr
 
 ## AI assistance
 
-I used Claude Code (claude.ai/code) throughout this exercise for speed. I reviewed and understood every line — the architecture decisions, trade-offs, and test coverage are my own.
+I used Claude Code (claude.ai/code) for speed. I reviewed and understood every line — the architecture decisions, trade-offs, and test coverage are my own.
