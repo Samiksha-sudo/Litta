@@ -52,13 +52,25 @@ export default function BookingFlow() {
   const [submitting, setSubmitting]       = useState(false)
   const [submitError, setSubmitError]     = useState('')
   const [confirmed, setConfirmed]         = useState<ConfirmedBooking | null>(null)
+  const [catalogueError, setCatalogueError] = useState('')
   const debounceRef = useRef<ReturnType<typeof setTimeout>>()
 
-  useEffect(() => {
-    getCatalogue()
-      .then(setCatalogue)
-      .finally(() => setLoadingCat(false))
+  const loadCatalogue = useCallback(async () => {
+    setLoadingCat(true)
+    setCatalogueError('')
+
+    try {
+      setCatalogue(await getCatalogue())
+    } catch {
+      setCatalogueError('Unable to load the catalogue. Please try again.')
+    } finally {
+      setLoadingCat(false)
+    }
   }, [])
+
+  useEffect(() => {
+    void loadCatalogue()
+  }, [loadCatalogue])
 
   const basketItems = Object.entries(basket)
     .filter(([, qty]) => qty > 0)
@@ -165,6 +177,16 @@ export default function BookingFlow() {
                   </div>
                 </div>
               ))}
+            </div>
+          ) : catalogueError ? (
+            <div className="rounded-2xl border border-red-100 bg-red-50 p-6 text-center">
+              <p className="text-sm text-red-600">{catalogueError}</p>
+              <button
+                onClick={() => void loadCatalogue()}
+                className="mt-3 text-sm font-semibold text-red-700 hover:underline"
+              >
+                Try again
+              </button>
             </div>
           ) : filtered.length === 0 ? (
             <p className="text-gray-400 text-sm py-8 text-center">No items in this category</p>
