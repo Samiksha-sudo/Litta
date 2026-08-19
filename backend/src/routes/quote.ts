@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { db } from '../db';
 import { computeQuote } from '../pricing';
+import { HttpError } from '../middleware/errorHandler';
 
 export const quoteRouter = Router();
 
@@ -22,7 +23,16 @@ quoteRouter.post('/', (req, res, next) => {
       .all() as Array<{ id: string; name: string; baseFee: number }>;
     const catalogueMap = new Map(rows.map(r => [r.id, { name: r.name, baseFee: r.baseFee }]));
 
-    const result = computeQuote(items, catalogueMap, postcode);
+    let result;
+
+    try {
+      result = computeQuote(items, catalogueMap, postcode);
+    } catch (err) {
+        throw new HttpError(
+        400,
+        err instanceof Error ? err.message : 'Unable to calculate quote'
+      );
+    }
     res.json(result);
   } catch (err) {
     next(err);
