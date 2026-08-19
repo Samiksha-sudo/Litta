@@ -98,18 +98,26 @@ export default function DispatchView() {
 
       {/* Stats row */}
       {!loading && bookings.length > 0 && (
-        <div className="grid grid-cols-3 gap-4 mb-8">
-          <div className="bg-white rounded-xl border border-gray-200 px-5 py-4">
-            <p className="text-xs text-gray-400 font-semibold uppercase tracking-wide mb-1">Pending</p>
-            <p className="text-2xl font-bold text-amber-600">{pending}</p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 p-5 text-white shadow-lg shadow-amber-200">
+            <div className="absolute -right-3 -top-5 text-7xl opacity-20">⏳</div>
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-50">Pending</p>
+            <p className="mt-2 text-4xl font-bold tabular-nums">{pending}</p>
+            <p className="mt-1 text-xs text-amber-50">Needs crew assignment</p>
           </div>
-          <div className="bg-white rounded-xl border border-gray-200 px-5 py-4">
-            <p className="text-xs text-gray-400 font-semibold uppercase tracking-wide mb-1">Assigned</p>
-            <p className="text-2xl font-bold text-blue-600">{assigned}</p>
+
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 p-5 text-white shadow-lg shadow-blue-200">
+            <div className="absolute -right-3 -top-5 text-7xl opacity-20">🚚</div>
+            <p className="text-xs font-bold uppercase tracking-widest text-blue-100">Assigned</p>
+            <p className="mt-2 text-4xl font-bold tabular-nums">{assigned}</p>
+            <p className="mt-1 text-xs text-blue-100">Crew is allocated</p>
           </div>
-          <div className="bg-white rounded-xl border border-gray-200 px-5 py-4">
-            <p className="text-xs text-gray-400 font-semibold uppercase tracking-wide mb-1">Completed</p>
-            <p className="text-2xl font-bold text-green-600">{completed}</p>
+
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 p-5 text-white shadow-lg shadow-emerald-200">
+            <div className="absolute -right-3 -top-5 text-7xl opacity-20">✓</div>
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-100">Completed</p>
+            <p className="mt-2 text-4xl font-bold tabular-nums">{completed}</p>
+            <p className="mt-1 text-xs text-emerald-100">Collection finished</p>
           </div>
         </div>
       )}

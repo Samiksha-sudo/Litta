@@ -15,7 +15,7 @@ export default function App() {
           </Link>
           <Link
             to={pathname === '/dispatch' ? '/' : '/dispatch'}
-            className="text-sm text-gray-500 hover:text-gray-800 transition-colors"
+            className="inline-flex items-center rounded-full bg-gradient-to-r from-green-500 to-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-green-200 transition-all hover:-translate-y-0.5 hover:from-green-600 hover:to-emerald-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
           >
             {pathname === '/dispatch' ? '← Book a collection' : 'Dispatch view →'}
           </Link>
