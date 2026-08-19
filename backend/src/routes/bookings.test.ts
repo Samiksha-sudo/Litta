@@ -148,6 +148,13 @@ describe('GET /api/bookings', () => {
     expect(res.status).toBe(200);
   });
 
+  it('returns 400 for an invalid date query', async () => {
+  const res = await request(app).get('/api/bookings?date=not-a-date')
+
+  expect(res.status).toBe(400)
+  expect(res.body.error).toBe('Validation error')
+})
+
   it('returns empty array when no bookings exist', async () => {
     const res = await request(app).get('/api/bookings');
     expect(res.body).toEqual([]);
