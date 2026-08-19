@@ -62,10 +62,10 @@ npm test
 
 ## What I didn't finish / notes
 
-Everything in the brief is implemented. A few things I'd polish before a real release:
+The required end-to-end booking and dispatch flows are implemented. I intentionally left collection date/time selection, email confirmation, and authentication out of scope; these are the highest-value next steps for a real release.
 
 - **Date timezone edge case**: `datetime('now')` in SQLite stores UTC. A booking made between midnight and 1am UK time (BST = UTC+1) will appear under the previous UTC date in the dispatch view. Fix at production scale: store as `TIMESTAMPTZ` in Postgres (or ISO 8601 with offset) and convert in the query.
-- **Keyboard accessibility**: the quantity controls work with a mouse; I'd add `onKeyDown` handlers for Enter/arrow keys with more time.
+- **Accessibility polish**: quantity controls use native buttons and work with Enter and Space. With more time, I would add more descriptive `aria-label`s and focus management for the confirmation modal.
 - **Money as REAL**: fees are stored as SQLite `REAL` (IEEE 754 float). For the values in this catalogue (£5–£50) floating-point arithmetic is accurate, but at production scale I'd switch to `INTEGER` pence to guarantee exact sums.
 - **N+1 on dispatch items**: booking items are fetched in a separate query per booking row. Fine at this volume; a single `JOIN` with `json_group_array` would be the fix at scale.
 - **Confirmation page not bookmarkable**: `/confirmation` reads from React Router `location.state`; a page refresh redirects to `/`. Fix: load booking from the API by ID in the URL.
