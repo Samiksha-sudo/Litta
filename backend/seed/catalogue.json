@@ -1,0 +1,86 @@
+[
+  {
+    "id": "sofa-2-seater",
+    "name": "Sofa (2-seater)",
+    "category": "furniture",
+    "baseFee": 35.00,
+    "imageUrl": "/images/sofa-2-seater.jpg"
+  },
+  {
+    "id": "sofa-3-seater",
+    "name": "Sofa (3-seater)",
+    "category": "furniture",
+    "baseFee": 45.00,
+    "imageUrl": "/images/sofa-3-seater.jpg"
+  },
+  {
+    "id": "armchair",
+    "name": "Armchair",
+    "category": "furniture",
+    "baseFee": 20.00,
+    "imageUrl": "/images/armchair.jpg"
+  },
+  {
+    "id": "mattress-single",
+    "name": "Mattress (single)",
+    "category": "furniture",
+    "baseFee": 25.00,
+    "imageUrl": "/images/mattress-single.jpg"
+  },
+  {
+    "id": "mattress-double",
+    "name": "Mattress (double)",
+    "category": "furniture",
+    "baseFee": 30.00,
+    "imageUrl": "/images/mattress-double.jpg"
+  },
+  {
+    "id": "fridge",
+    "name": "Fridge",
+    "category": "appliances",
+    "baseFee": 40.00,
+    "imageUrl": "/images/fridge.jpg"
+  },
+  {
+    "id": "fridge-freezer",
+    "name": "Fridge-freezer",
+    "category": "appliances",
+    "baseFee": 50.00,
+    "imageUrl": "/images/fridge-freezer.jpg"
+  },
+  {
+    "id": "washing-machine",
+    "name": "Washing machine",
+    "category": "appliances",
+    "baseFee": 40.00,
+    "imageUrl": "/images/washing-machine.jpg"
+  },
+  {
+    "id": "tv-large",
+    "name": "TV (large)",
+    "category": "electronics",
+    "baseFee": 25.00,
+    "imageUrl": "/images/tv-large.jpg"
+  },
+  {
+    "id": "bin-bag",
+    "name": "Bin bag",
+    "category": "general",
+    "baseFee": 5.00,
+    "imageUrl": "/images/bin-bag.jpg"
+  },
+  {
+    "id": "cardboard-bundle",
+    "name": "Cardboard bundle",
+    "category": "general",
+    "baseFee": 7.50,
+    "imageUrl": "/images/cardboard-bundle.jpg"
+  },
+  {
+    "id": "garden-waste-bag",
+    "name": "Garden waste bag",
+    "category": "garden",
+    "baseFee": 6.00,
+    "imageUrl": "/images/garden-waste-bag.jpg"
+  }
+]
